@@ -27,6 +27,31 @@ function setupSmoothWheel() {
   });
 }
 
+function setupProjectReveals(gsap) {
+  const grid = $('.projects');
+  const entered = new WeakSet();
+  const observer = new IntersectionObserver((entries) => {
+    const incoming = [];
+    for (const entry of entries) {
+      const element = entry.target;
+      if (!entry.isIntersecting) {
+        // La propia entrada desplaza el elemento. La salida se mide sin ese desplazamiento.
+        const top = entry.boundingClientRect.top - (Number(gsap.getProperty(element, 'y')) || 0);
+        if (top >= (entry.rootBounds?.bottom ?? innerHeight)) entered.delete(element);
+        continue;
+      }
+      if (entered.has(element)) continue;
+      entered.add(element);
+      if (!grid.hasAttribute('data-filtering')) incoming.push(element);
+    }
+    if (!incoming.length) return;
+    gsap.fromTo(incoming, { opacity: 0.06, y: 58 }, {
+      opacity: 1, y: 0, duration: 0.72, stagger: 0.09, ease: 'power2.out', overwrite: 'auto', clearProps: 'opacity',
+    });
+  }, { threshold: 0.04 });
+  for (const element of $$('.filters, .projects .card')) observer.observe(element);
+}
+
 export function setupAnimations(gsap) {
   setupSmoothWheel();
   gsap.registerPlugin(ScrollTrigger);
@@ -78,7 +103,7 @@ export function setupAnimations(gsap) {
 
   revealBatch('.reveal', { y: 50 }, { y: 0, duration: 0.9, stagger: 0.1, ease: 'expo.out' }, 'top 88%');
   revealBatch('.chip', { scale: 0, rotate: () => gsap.utils.random(-20, 20) }, { scale: 1, rotate: 0, duration: 0.5, stagger: 0.025, ease: 'back.out(2)', clearProps: 'transform' }, 'top 92%');
-  revealBatch('.card', { y: 70, rotate: () => gsap.utils.random(-3, 3) }, { y: 0, rotate: 0, duration: 0.9, stagger: 0.1, ease: 'expo.out', clearProps: 'y,rotate' });
+  setupProjectReveals(gsap);
   revealBatch('.cert', { scale: 0.5, rotate: () => gsap.utils.random(-12, 12) }, { scale: 1, rotate: 0, duration: 0.7, stagger: 0.06, ease: 'back.out(1.7)', clearProps: 'transform' }, 'top 92%');
   revealBatch('.extra', { y: 90, rotate: (i) => (i - 1) * 5 }, { y: 0, rotate: 0, duration: 1, stagger: 0.12, ease: 'expo.out', clearProps: 'transform' }, 'top 88%');
   revealBatch('.service', { y: 50 }, { y: 0, duration: 0.8, stagger: 0.07, ease: 'expo.out', clearProps: 'transform' }, 'top 90%');

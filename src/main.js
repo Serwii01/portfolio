@@ -275,6 +275,7 @@ function setupFilters() {
     const show = (_, index) => matchesCategory(projects[index], btn.dataset.cat);
 
     busy?.kill();
+    grid.toggleAttribute('data-filtering', !reduced);
     gsap.killTweensOf(cards);
     const swap = () => {
       const h0 = grid.offsetHeight;
@@ -287,7 +288,7 @@ function setupFilters() {
       const h1 = grid.offsetHeight;
       if (reduced) return gsap.set(next, { opacity: 1, clearProps: 'transform' });
       busy = gsap
-        .timeline()
+        .timeline({ onComplete: () => grid.removeAttribute('data-filtering') })
         .fromTo(grid, { height: h0 }, { height: h1, duration: 0.45, ease: 'power3.inOut', clearProps: 'height' })
         .fromTo(next, { opacity: 0, y: 30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.05, ease: 'power3.out', clearProps: 'y,scale' }, 0.05);
     };
