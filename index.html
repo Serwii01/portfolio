@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sergio Fernández · Programador</title>
-  <meta name="description" content="Portfolio de Sergio Fernández, programador full-stack de Sevilla. Java, Spring, Angular, React y muchas ganas de construir cosas." />
+  <title>Sergio Fernández · Desarrollador full-stack</title>
+  <meta name="description" content="Portfolio de Sergio Fernández, desarrollador full-stack de Sevilla. Casos de estudio sobre producto web, interfaces, API y aplicaciones instalables." />
   <meta name="theme-color" content="#FFFEFF" />
-  <meta property="og:title" content="Sergio Fernández · Programador" />
+  <meta property="og:title" content="Sergio Fernández · Desarrollador full-stack" />
   <meta property="og:description" content="Proyectos, trayectoria y certificaciones de Sergio Fernández." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,8 +21,8 @@
   <header class="nav">
     <a href="#top" class="nav__logo" aria-label="Inicio">SF<span>.</span></a>
     <nav class="nav__links" aria-label="Principal">
-      <a href="#sobre">Sobre mí</a>
       <a href="#proyectos">Proyectos</a>
+      <a href="#sobre">Sobre mí</a>
       <a href="#duoqit">DuoQIT</a>
       <a href="#trayectoria">Trayectoria</a>
       <a href="#certificaciones">Certificaciones</a>
@@ -37,8 +37,8 @@
   </header>
 
   <div class="menu" aria-hidden="true">
-    <a href="#sobre">Sobre mí</a>
     <a href="#proyectos">Proyectos</a>
+    <a href="#sobre">Sobre mí</a>
     <a href="#duoqit">DuoQIT</a>
     <a href="#trayectoria">Trayectoria</a>
     <a href="#certificaciones">Certificaciones</a>
@@ -64,8 +64,8 @@
 
       <div class="hero__bottom">
         <p class="hero__lead">
-          Programador <mark class="hl hl--c">full-stack</mark> de Sevilla. Me encanta construir cosas que se
-          usan: mapas, juegos, plataformas… y aprender algo nuevo con cada una.
+          Desarrollador <mark class="hl hl--c">full-stack</mark> de Sevilla. Construyo aplicaciones web completas,
+          desde la experiencia móvil hasta las API y los datos.
         </p>
         <div class="hero__actions">
           <a href="#proyectos" class="btn btn--m">Ver proyectos ↓</a>
@@ -81,22 +81,37 @@
       <div class="marquee__track"></div>
     </div>
 
+    <!-- PROYECTOS -->
+    <section class="section" id="proyectos">
+      <header class="section__head">
+        <span class="section__num">01</span>
+        <h2 class="section__title">Proyec<span class="hl hl--m">tos</span></h2>
+      </header>
+
+      <div class="filters" role="tablist" aria-label="Filtrar proyectos"></div>
+      <div class="projects" id="project-results" role="tabpanel" aria-labelledby="project-filter-selected" tabindex="0"></div>
+
+      <div class="clients reveal">
+        <span class="clients__label">Webs para clientes</span>
+        <div class="clients__list"></div>
+      </div>
+    </section>
+
     <!-- SOBRE MÍ -->
     <section class="section" id="sobre">
       <header class="section__head">
-        <span class="section__num">01</span>
+        <span class="section__num">02</span>
         <h2 class="section__title">Sobre <span class="hl hl--y">mí</span></h2>
       </header>
 
       <div class="about">
         <div class="about__text reveal">
           <p class="big">
-            Soy un apasionado de la informática, ambicioso y con muchos objetivos por cumplir.
+            Me interesa trabajar en todo el recorrido de una aplicación: entender el problema, diseñar la interacción y construir el sistema que la sostiene.
           </p>
           <p>
             Empecé montando redes y formateando equipos, pasé por Java y Spring en Atos y he acabado
-            programando en Praga con un equipo internacional. Ahora estudio Desarrollo de Aplicaciones Web
-            para cerrar el círculo. Fuera del código he cargado con cuadros de Zurbarán, defendido una
+            programando en Praga con un equipo internacional. Ahora estudio Desarrollo de Aplicaciones Web. Fuera del código he cargado con cuadros de Zurbarán, defendido una
             startup en el WiZink Center y limpiado orillas del Guadalquivir.
           </p>
           <p>
@@ -105,29 +120,13 @@
           </p>
         </div>
         <ul class="stats">
-          <li class="stat reveal" data-accent="m"><b data-count="12">12</b><span>proyectos en GitHub que merecen la pena</span></li>
+          <li class="stat reveal" data-accent="m"><b data-project-count data-count="12">12</b><span>proyectos en el portfolio</span></li>
           <li class="stat reveal" data-accent="c"><b data-count="4">4</b><span>empresas, una de ellas en Praga</span></li>
           <li class="stat reveal" data-accent="y"><b data-count="8">8</b><span>certificaciones</span></li>
         </ul>
       </div>
 
       <div class="stack" id="stack"></div>
-    </section>
-
-    <!-- PROYECTOS -->
-    <section class="section" id="proyectos">
-      <header class="section__head">
-        <span class="section__num">02</span>
-        <h2 class="section__title">Proyec<span class="hl hl--m">tos</span></h2>
-      </header>
-
-      <div class="filters" role="tablist" aria-label="Filtrar proyectos"></div>
-      <div class="projects"></div>
-
-      <div class="clients reveal">
-        <span class="clients__label">Y también webs para clientes →</span>
-        <div class="clients__list"></div>
-      </div>
     </section>
 
     <!-- DUOQIT -->
